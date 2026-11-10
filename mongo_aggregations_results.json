@@ -1,0 +1,19 @@
+{
+  "revenue_by_category": [
+    {"category_name": "Kelly-Santiago", "total_revenue": 2183793.78, "items_sold": 8666},
+    {"category_name": "Cameron-Parsons", "total_revenue": 2144106.01, "items_sold": 7817},
+    {"category_name": "Anderson, Walls and Duncan", "total_revenue": 2085562.49, "items_sold": 8478},
+    {"category_name": "Carney-Santos", "total_revenue": 2065623.19, "items_sold": 8235},
+    {"category_name": "Phillips Inc", "total_revenue": 2055449.20, "items_sold": 8393},
+    {"category_name": "Spence PLC", "total_revenue": 2020736.79, "items_sold": 7419},
+    {"category_name": "Burns-Rodriguez", "total_revenue": 2015218.77, "items_sold": 7713},
+    {"category_name": "Mitchell-Kim", "total_revenue": 1999293.47, "items_sold": 7519},
+    {"category_name": "Powell PLC", "total_revenue": 1979820.60, "items_sold": 8083},
+    {"category_name": "Bush Inc", "total_revenue": 1973520.15, "items_sold": 7736}
+  ],
+  "tier_segmentation": [
+    {"customer_tier": "high_value", "num_users": 349, "avg_spent": 53696.89, "avg_orders": 57.3},
+    {"customer_tier": "active", "num_users": 331, "avg_spent": 46390.79, "avg_orders": 49.4},
+    {"customer_tier": "inactive", "num_users": 320, "avg_spent": 39493.77, "avg_orders": 42.3}
+  ]
+}

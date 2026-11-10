@@ -1,0 +1,18 @@
+# Large generated data files (reproducible by running real_generator.py)
+# These are too big for GitHub (transactions.json is 198MB, each sessions_*.json is 180MB)
+transactions.json
+sessions_*.json
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Hadoop/Spark checksum sidecar files (noise, not data)
+*.crc
+
+# The exam brief itself - not part of the submission deliverable
+AUCA Final Project Oct 2026.pdf

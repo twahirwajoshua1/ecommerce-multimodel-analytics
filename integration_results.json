@@ -1,0 +1,26 @@
+[
+  {
+    "customer_tier": "high_value",
+    "num_users": 349,
+    "avg_total_spent": 53696.89,
+    "avg_session_count": 204.0,
+    "avg_session_duration_seconds": 1817.4,
+    "avg_conversion_rate": 0.218
+  },
+  {
+    "customer_tier": "active",
+    "num_users": 331,
+    "avg_total_spent": 46390.79,
+    "avg_session_count": 199.2,
+    "avg_session_duration_seconds": 1815.1,
+    "avg_conversion_rate": 0.203
+  },
+  {
+    "customer_tier": "inactive",
+    "num_users": 320,
+    "avg_total_spent": 39493.77,
+    "avg_session_count": 195.7,
+    "avg_session_duration_seconds": 1819.7,
+    "avg_conversion_rate": 0.187
+  }
+]

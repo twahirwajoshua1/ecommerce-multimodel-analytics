@@ -1,0 +1,150 @@
+{
+  "total_sessions_processed": 2000000,
+  "top_viewed_together_pairs": [
+    {
+      "product_a": "prod_00146",
+      "product_b": "prod_03953",
+      "count": 14
+    },
+    {
+      "product_a": "prod_00115",
+      "product_b": "prod_02767",
+      "count": 14
+    },
+    {
+      "product_a": "prod_02922",
+      "product_b": "prod_03140",
+      "count": 14
+    },
+    {
+      "product_a": "prod_00891",
+      "product_b": "prod_03676",
+      "count": 14
+    },
+    {
+      "product_a": "prod_01866",
+      "product_b": "prod_03802",
+      "count": 14
+    },
+    {
+      "product_a": "prod_01313",
+      "product_b": "prod_04531",
+      "count": 13
+    },
+    {
+      "product_a": "prod_02121",
+      "product_b": "prod_02527",
+      "count": 13
+    },
+    {
+      "product_a": "prod_00586",
+      "product_b": "prod_03611",
+      "count": 13
+    },
+    {
+      "product_a": "prod_00651",
+      "product_b": "prod_00891",
+      "count": 13
+    },
+    {
+      "product_a": "prod_00237",
+      "product_b": "prod_03610",
+      "count": 13
+    }
+  ],
+  "avg_price_by_category": [
+    {
+      "category_id": "cat_011",
+      "avg_price": 264.83,
+      "num_products": 186
+    },
+    {
+      "category_id": "cat_016",
+      "avg_price": 261.31,
+      "num_products": 176
+    },
+    {
+      "category_id": "cat_021",
+      "avg_price": 260.93,
+      "num_products": 204
+    },
+    {
+      "category_id": "cat_005",
+      "avg_price": 260.19,
+      "num_products": 217
+    },
+    {
+      "category_id": "cat_006",
+      "avg_price": 257.33,
+      "num_products": 202
+    },
+    {
+      "category_id": "cat_004",
+      "avg_price": 257.29,
+      "num_products": 231
+    },
+    {
+      "category_id": "cat_024",
+      "avg_price": 257.25,
+      "num_products": 201
+    },
+    {
+      "category_id": "cat_007",
+      "avg_price": 256.62,
+      "num_products": 183
+    },
+    {
+      "category_id": "cat_015",
+      "avg_price": 256.27,
+      "num_products": 203
+    },
+    {
+      "category_id": "cat_010",
+      "avg_price": 255.49,
+      "num_products": 202
+    }
+  ],
+  "data_quality_note": "234 products marked inactive still show nonzero stock",
+  "users_by_state": [
+    {
+      "state": "TN",
+      "num_users": 195
+    },
+    {
+      "state": "PA",
+      "num_users": 192
+    },
+    {
+      "state": "AS",
+      "num_users": 190
+    },
+    {
+      "state": "SC",
+      "num_users": 189
+    },
+    {
+      "state": "WI",
+      "num_users": 189
+    },
+    {
+      "state": "NM",
+      "num_users": 188
+    },
+    {
+      "state": "IN",
+      "num_users": 186
+    },
+    {
+      "state": "IL",
+      "num_users": 185
+    },
+    {
+      "state": "MO",
+      "num_users": 185
+    },
+    {
+      "state": "HI",
+      "num_users": 185
+    }
+  ]
+}

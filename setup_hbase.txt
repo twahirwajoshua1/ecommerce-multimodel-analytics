@@ -1,0 +1,1 @@
+docker run -d --name hbase_auca -p 2181:2181 -p 16010:16010 -p 9090:9090 harisekhon/hbase
