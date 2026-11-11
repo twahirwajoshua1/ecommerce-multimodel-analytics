@@ -19,7 +19,15 @@ if db.transactions.count_documents({}) == 0:
     sys.exit(1)
 
 # ======================================================
-# PIPELINE 1: Revenue analytics - total revenue by category
+# PIPELINE 1: Revenue analytics - GROSS revenue by category
+#
+# NOTE: this sums each item's subtotal (quantity * unit_price), BEFORE the
+# transaction-level discount is applied. It is gross merchandise revenue, not
+# net revenue after discounts. Transactions carry subtotal/discount/total, but
+# a discount applies to the whole transaction (possibly spanning several
+# categories), so there is no single correct way to allocate it back down to
+# one category - rather than invent an arbitrary allocation rule, this
+# reports the gross figure and labels it as such everywhere it's used.
 # ======================================================
 # Step by step:
 #  1. $unwind "items" -> turn each transaction's item list into separate rows

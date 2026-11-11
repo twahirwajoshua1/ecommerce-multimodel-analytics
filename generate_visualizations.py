@@ -16,8 +16,12 @@ with open("spark_results_summary.json") as f:
 # ============================================
 # CHART 1: Revenue by Category (top 10)
 # ============================================
-categories = [row["category_name"] for row in mongo_results["revenue_by_category"]]
-revenues = [row["total_revenue"] for row in mongo_results["revenue_by_category"]]
+# aggregations.py's pipeline has no $limit stage, so revenue_by_category holds
+# all 25 categories sorted descending by revenue - slice to the top 10 here so
+# the chart actually matches its "Top 10" title (bug found and fixed during audit).
+top10_revenue = mongo_results["revenue_by_category"][:10]
+categories = [row["category_name"] for row in top10_revenue]
+revenues = [row["total_revenue"] for row in top10_revenue]
 
 plt.figure(figsize=(10, 6))
 plt.barh(categories[::-1], revenues[::-1], color="#2E86AB")

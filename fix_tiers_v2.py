@@ -89,7 +89,13 @@ db = client["auca_ecommerce"]
 updated_count = 0
 for user in db.users.find({}):
     user_id = user["user_id"]
-    order_count = summary_by_user[user_id]["order_count"]
+    # .get() with a zero-order fallback: every one of the 10,000 generated users
+    # happens to have at least one transaction in this dataset (verified directly
+    # against transactions.json), so this fallback has never actually been hit -
+    # but nothing guarantees that for a different run/seed, and a plain
+    # summary_by_user[user_id] would crash with a KeyError for any sampled user
+    # with zero transactions. This makes that case safe instead of fatal.
+    order_count = summary_by_user.get(user_id, {"order_count": 0})["order_count"]
 
     if order_count < lower_boundary:
         new_tier = "inactive"

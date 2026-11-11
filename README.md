@@ -69,8 +69,10 @@ Applied to the 1,000-user sample: 136 inactive / 700 active / 164 high_value.
 ## Key findings
 
 **Revenue and segmentation (MongoDB aggregation pipelines, `aggregations.py`):**
-revenue-by-category and tier-segmentation stats computed directly from the sampled
-users' transactions.
+gross revenue-by-category (item subtotals before discount - see Technical Report Part 1
+for why this isn't netted down by category) and tier-segmentation stats computed
+directly from the sampled users' transactions. The revenue-by-category chart shows the
+top 10 of all 25 categories by revenue (the underlying JSON keeps all 25).
 
 **Spark analytics (`spark_part2.py`):** cleaned 5,000 products / 10,000 users (234
 products flagged inactive but still showing stock on hand); computed the top 10
