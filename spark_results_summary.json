@@ -104,7 +104,6 @@
       "num_products": 202
     }
   ],
-  "data_quality_note": "234 products marked inactive still show nonzero stock",
   "users_by_state": [
     {
       "state": "TN",

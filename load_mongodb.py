@@ -1,21 +1,29 @@
 import json
 import random
+import sys
 from datetime import datetime
 from pymongo import MongoClient
+from pymongo.errors import ServerSelectionTimeoutError
 
 random.seed(42)  # makes our random sample repeatable every time we run this
 
 # ============================================
 # STEP 1: Load the small files completely
 # ============================================
-with open("categories.json", "r") as f:
-    categories = json.load(f)
+try:
+    with open("categories.json", "r") as f:
+        categories = json.load(f)
 
-with open("products.json", "r") as f:
-    products = json.load(f)
+    with open("products.json", "r") as f:
+        products = json.load(f)
 
-with open("users.json", "r") as f:
-    all_users = json.load(f)
+    with open("users.json", "r") as f:
+        all_users = json.load(f)
+except FileNotFoundError as e:
+    print("ERROR: Could not find a required data file:", e.filename)
+    print("Make sure you've run real_generator.py first, and that you're")
+    print("running this script from inside the final_exam folder.")
+    sys.exit(1)
 
 print("Loaded", len(categories), "categories")
 print("Loaded", len(products), "products")
@@ -39,8 +47,13 @@ for user in sampled_users:
 # ============================================
 # STEP 3: Load transactions, keep only ones for our sampled users
 # ============================================
-with open("transactions.json", "r") as f:
-    all_transactions = json.load(f)
+try:
+    with open("transactions.json", "r") as f:
+        all_transactions = json.load(f)
+except FileNotFoundError:
+    print("ERROR: Could not find transactions.json")
+    print("Make sure you've run real_generator.py first to create it.")
+    sys.exit(1)
 
 print("Loaded", len(all_transactions), "total transactions")
 
@@ -81,6 +94,17 @@ for txn in sampled_transactions:
 
 # ============================================
 # STEP 5: A function that decides a user's tier from their summary
+#
+# NOTE: this is a PROVISIONAL, placeholder tier assignment, based only on this
+# script's 1,000-user sample (recency + order count -> new/at_risk/active/high_value).
+# It is NOT the tier model used anywhere else in this project. Run fix_tiers_v2.py
+# right after this script: it recomputes tiers from the full 10,000-user population
+# using percentile boundaries on order_count, and overwrites customer_tier for every
+# sampled user with one of exactly three labels: inactive / active / high_value.
+# Those three labels - and only those - are what every later script, the Spark
+# integration, and the report actually use. If you query MongoDB after running
+# load_mongodb.py but BEFORE fix_tiers_v2.py, you may see "new" or "at_risk" values
+# here; that is expected and is corrected by the very next step in the pipeline.
 # ============================================
 def determine_tier(summary):
     if summary["order_count"] == 0:
@@ -131,19 +155,32 @@ for product in products:
 # ============================================
 # STEP 8: Connect to MongoDB and insert everything
 # ============================================
-client = MongoClient("mongodb://localhost:27017/")
+try:
+    client = MongoClient("mongodb://localhost:27017/", serverSelectionTimeoutMS=5000)
+    client.admin.command("ping")  # forces a real connection check, not just object creation
+except ServerSelectionTimeoutError:
+    print("ERROR: Could not connect to MongoDB at localhost:27017")
+    print("Make sure the MongoDB Docker container is running:")
+    print("  docker run -d --name mongo_auca -p 27017:27017 mongo:latest")
+    print("If it's already running, check with: docker ps")
+    sys.exit(1)
+
 db = client["auca_ecommerce"]
 
-# Clear old data first, so running this script twice doesn't create duplicates
-db.categories.delete_many({})
-db.products.delete_many({})
-db.users.delete_many({})
-db.transactions.delete_many({})
+try:
+    # Clear old data first, so running this script twice doesn't create duplicates
+    db.categories.delete_many({})
+    db.products.delete_many({})
+    db.users.delete_many({})
+    db.transactions.delete_many({})
 
-db.categories.insert_many(categories)
-db.products.insert_many(products)
-db.users.insert_many(sampled_users)
-db.transactions.insert_many(sampled_transactions)
+    db.categories.insert_many(categories)
+    db.products.insert_many(products)
+    db.users.insert_many(sampled_users)
+    db.transactions.insert_many(sampled_transactions)
+except Exception as e:
+    print("ERROR while writing to MongoDB:", e)
+    sys.exit(1)
 
 print("Done! Data loaded into MongoDB:")
 print("- categories:", db.categories.count_documents({}))

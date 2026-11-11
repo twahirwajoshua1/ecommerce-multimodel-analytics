@@ -1,19 +1,149 @@
 {
   "revenue_by_category": [
-    {"category_name": "Kelly-Santiago", "total_revenue": 2183793.78, "items_sold": 8666},
-    {"category_name": "Cameron-Parsons", "total_revenue": 2144106.01, "items_sold": 7817},
-    {"category_name": "Anderson, Walls and Duncan", "total_revenue": 2085562.49, "items_sold": 8478},
-    {"category_name": "Carney-Santos", "total_revenue": 2065623.19, "items_sold": 8235},
-    {"category_name": "Phillips Inc", "total_revenue": 2055449.20, "items_sold": 8393},
-    {"category_name": "Spence PLC", "total_revenue": 2020736.79, "items_sold": 7419},
-    {"category_name": "Burns-Rodriguez", "total_revenue": 2015218.77, "items_sold": 7713},
-    {"category_name": "Mitchell-Kim", "total_revenue": 1999293.47, "items_sold": 7519},
-    {"category_name": "Powell PLC", "total_revenue": 1979820.60, "items_sold": 8083},
-    {"category_name": "Bush Inc", "total_revenue": 1973520.15, "items_sold": 7736}
+    {
+      "category_name": "Kelly-Santiago",
+      "total_revenue": 2183793.78,
+      "items_sold": 8666
+    },
+    {
+      "category_name": "Cameron-Parsons",
+      "total_revenue": 2144106.01,
+      "items_sold": 7817
+    },
+    {
+      "category_name": "Anderson, Walls and Duncan",
+      "total_revenue": 2085562.49,
+      "items_sold": 8478
+    },
+    {
+      "category_name": "Carney-Santos",
+      "total_revenue": 2065623.19,
+      "items_sold": 8235
+    },
+    {
+      "category_name": "Phillips Inc",
+      "total_revenue": 2055449.2,
+      "items_sold": 8393
+    },
+    {
+      "category_name": "Spence PLC",
+      "total_revenue": 2020736.79,
+      "items_sold": 7419
+    },
+    {
+      "category_name": "Burns-Rodriguez",
+      "total_revenue": 2015218.77,
+      "items_sold": 7713
+    },
+    {
+      "category_name": "Mitchell-Kim",
+      "total_revenue": 1999293.47,
+      "items_sold": 7519
+    },
+    {
+      "category_name": "Powell PLC",
+      "total_revenue": 1979820.6,
+      "items_sold": 8083
+    },
+    {
+      "category_name": "Bush Inc",
+      "total_revenue": 1973520.15,
+      "items_sold": 7736
+    },
+    {
+      "category_name": "Ellis, Baker and Wright",
+      "total_revenue": 1965292.68,
+      "items_sold": 7556
+    },
+    {
+      "category_name": "Brewer, Bryant and Hickman",
+      "total_revenue": 1960980.1,
+      "items_sold": 8368
+    },
+    {
+      "category_name": "Patterson, Smith and Jones",
+      "total_revenue": 1941525.88,
+      "items_sold": 7400
+    },
+    {
+      "category_name": "Hancock Inc",
+      "total_revenue": 1929333.32,
+      "items_sold": 8265
+    },
+    {
+      "category_name": "Owens-Daniel",
+      "total_revenue": 1925852.87,
+      "items_sold": 7458
+    },
+    {
+      "category_name": "Moore, Becker and Carlson",
+      "total_revenue": 1851199.02,
+      "items_sold": 7284
+    },
+    {
+      "category_name": "Skinner-Romero",
+      "total_revenue": 1850118.39,
+      "items_sold": 7494
+    },
+    {
+      "category_name": "Baldwin Ltd",
+      "total_revenue": 1833918.6,
+      "items_sold": 7569
+    },
+    {
+      "category_name": "Preston Ltd",
+      "total_revenue": 1825412.89,
+      "items_sold": 7420
+    },
+    {
+      "category_name": "Rodriguez-Graham",
+      "total_revenue": 1749170.68,
+      "items_sold": 7186
+    },
+    {
+      "category_name": "Wright-Leblanc",
+      "total_revenue": 1738038.2,
+      "items_sold": 6569
+    },
+    {
+      "category_name": "King-Odonnell",
+      "total_revenue": 1727727.05,
+      "items_sold": 7373
+    },
+    {
+      "category_name": "James LLC",
+      "total_revenue": 1725958.76,
+      "items_sold": 7198
+    },
+    {
+      "category_name": "Smith Ltd",
+      "total_revenue": 1706034.47,
+      "items_sold": 6773
+    },
+    {
+      "category_name": "Rodriguez, Figueroa and Sanchez",
+      "total_revenue": 1689005.54,
+      "items_sold": 6468
+    }
   ],
   "tier_segmentation": [
-    {"customer_tier": "high_value", "num_users": 349, "avg_spent": 53696.89, "avg_orders": 57.3},
-    {"customer_tier": "active", "num_users": 331, "avg_spent": 46390.79, "avg_orders": 49.4},
-    {"customer_tier": "inactive", "num_users": 320, "avg_spent": 39493.77, "avg_orders": 42.3}
+    {
+      "customer_tier": "high_value",
+      "num_users": 164,
+      "avg_spent": 56814.09640243903,
+      "avg_order_count": 60.65243902439025
+    },
+    {
+      "customer_tier": "active",
+      "num_users": 700,
+      "avg_spent": 46347.60928571429,
+      "avg_order_count": 49.45428571428572
+    },
+    {
+      "customer_tier": "inactive",
+      "num_users": 136,
+      "avg_spent": 36564.21330882353,
+      "avg_order_count": 39.13970588235294
+    }
   ]
 }

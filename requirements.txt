@@ -1,0 +1,16 @@
+# Core data generation
+faker
+
+# MongoDB
+pymongo
+
+# HBase (Thrift client)
+happybase
+thriftpy2
+
+# Spark
+pyspark
+
+# Visualization
+matplotlib
+numpy

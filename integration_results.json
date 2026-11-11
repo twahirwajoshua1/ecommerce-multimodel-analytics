@@ -1,26 +1,26 @@
 [
   {
     "customer_tier": "high_value",
-    "num_users": 349,
-    "avg_total_spent": 53696.89,
-    "avg_session_count": 204.0,
-    "avg_session_duration_seconds": 1817.4,
-    "avg_conversion_rate": 0.218
+    "num_users": 164,
+    "avg_total_spent": 56814.1,
+    "avg_session_count": 204.6,
+    "avg_session_duration_seconds": 1813.0,
+    "avg_conversion_rate": 0.228
   },
   {
     "customer_tier": "active",
-    "num_users": 331,
-    "avg_total_spent": 46390.79,
-    "avg_session_count": 199.2,
-    "avg_session_duration_seconds": 1815.1,
-    "avg_conversion_rate": 0.203
+    "num_users": 700,
+    "avg_total_spent": 46347.61,
+    "avg_session_count": 200.0,
+    "avg_session_duration_seconds": 1819.6,
+    "avg_conversion_rate": 0.201
   },
   {
     "customer_tier": "inactive",
-    "num_users": 320,
-    "avg_total_spent": 39493.77,
-    "avg_session_count": 195.7,
-    "avg_session_duration_seconds": 1819.7,
-    "avg_conversion_rate": 0.187
+    "num_users": 136,
+    "avg_total_spent": 36564.21,
+    "avg_session_count": 192.6,
+    "avg_session_duration_seconds": 1811.2,
+    "avg_conversion_rate": 0.181
   }
 ]

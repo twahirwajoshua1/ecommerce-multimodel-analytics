@@ -1,7 +1,22 @@
+import sys
 from pymongo import MongoClient
+from pymongo.errors import ServerSelectionTimeoutError
 
-client = MongoClient("mongodb://localhost:27017/")
+try:
+    client = MongoClient("mongodb://localhost:27017/", serverSelectionTimeoutMS=5000)
+    client.admin.command("ping")
+except ServerSelectionTimeoutError:
+    print("ERROR: Could not connect to MongoDB at localhost:27017")
+    print("Make sure the MongoDB Docker container is running (check with: docker ps)")
+    print("and that you've run load_mongodb.py first to load the data.")
+    sys.exit(1)
+
 db = client["auca_ecommerce"]
+
+if db.transactions.count_documents({}) == 0:
+    print("ERROR: The transactions collection is empty.")
+    print("Run load_mongodb.py first to load data before running these aggregations.")
+    sys.exit(1)
 
 # ======================================================
 # PIPELINE 1: Revenue analytics - total revenue by category
@@ -66,3 +81,30 @@ print("\n=== PIPELINE 2: User Segmentation by Tier ===")
 results2 = list(db.users.aggregate(pipeline_segmentation))
 for row in results2:
     print(f"{row['_id']:<15} users: {row['num_users']:<6} avg_spent: {row['avg_total_spent']:>10,.2f}   avg_orders: {row['avg_order_count']:.1f}")
+
+# ======================================================
+# Save both pipelines' results so generate_visualizations.py always
+# charts whatever this run just computed, instead of a stale snapshot.
+# ======================================================
+import json
+
+output = {
+    "revenue_by_category": [
+        {"category_name": row["_id"], "total_revenue": row["total_revenue"], "items_sold": row["items_sold"]}
+        for row in results
+    ],
+    "tier_segmentation": [
+        {
+            "customer_tier": row["_id"],
+            "num_users": row["num_users"],
+            "avg_spent": row["avg_total_spent"],
+            "avg_order_count": row["avg_order_count"]
+        }
+        for row in results2
+    ]
+}
+
+with open("mongo_aggregations_results.json", "w") as f:
+    json.dump(output, f, indent=2)
+
+print("\nSaved mongo_aggregations_results.json")

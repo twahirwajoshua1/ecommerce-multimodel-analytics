@@ -1,0 +1,14 @@
+{
+  "total_sessions_checked": 199738,
+  "no_engagement_sessions": 2403,
+  "stage_breakdown": {
+    "viewed_product_only": 67604,
+    "added_to_cart_only": 89174,
+    "purchased": 40557
+  },
+  "cumulative_funnel": {
+    "viewed_product_or_further": 197335,
+    "added_to_cart_or_further": 129731,
+    "purchased": 40557
+  }
+}

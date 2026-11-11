@@ -16,3 +16,13 @@ Thumbs.db
 
 # The exam brief itself - not part of the submission deliverable
 AUCA Final Project Oct 2026.pdf
+
+# Spark write output - UUID-named part files change every run, not meant to be tracked
+cleaned_products/
+cleaned_users/
+
+# Resumable-batch scratch state (intermediate checkpoint, not a deliverable)
+funnel_partial.json
+
+# Helper file for handing the project to another AI reviewer - not an assignment deliverable
+combined_for_review.py
