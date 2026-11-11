@@ -1,3 +1,4 @@
+import json
 import happybase
 
 connection = happybase.Connection("localhost", port=9090)
@@ -22,6 +23,14 @@ for row_key, data in table.scan(row_prefix=f"{target_user}_".encode(), limit=5):
     print("  conversion_status:", data[b"page_info:conversion_status"].decode())
     print("  page_view_count:", data[b"page_info:page_view_count"].decode())
     print("  device:", data[b"device_geo:device_type"].decode(), "/", data[b"device_geo:os"].decode())
+    # page_sequence is the actual page-by-page journey for this session (page type,
+    # product viewed, time spent on each page, in order) - stored as a JSON string
+    # since HBase column values are just bytes; decode it to inspect the detail.
+    if b"page_info:page_sequence" in data:
+        page_sequence = json.loads(data[b"page_info:page_sequence"].decode())
+        print("  page sequence (", len(page_sequence), "pages):")
+        for i, page in enumerate(page_sequence):
+            print("    ", i + 1, "-", page["page_type"], "| product:", page["product_id"], "| viewed for", page["view_duration"], "s")
     print()
 
 print("Total sessions retrieved (most recent", count, "shown):")

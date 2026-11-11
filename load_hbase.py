@@ -116,11 +116,31 @@ for file_index in range(20):
         if session["user_id"] in sampled_user_ids:
             row_key = make_row_key(session["user_id"], session["start_time"])
 
+            # Compact page-view sequence: the raw session JSON has a full page_views
+            # array (timestamp, page_type, product_id, category_id, view_duration per
+            # page) that earlier only got collapsed down to a bare count. This keeps
+            # the actual browsing journey - in order - as one extra field, without
+            # changing the row key or row count (still one row per session, same
+            # page_info/device_geo column families). Timestamps are left out since
+            # they're derivable from start_time + the running view_duration total,
+            # and category_id is left out since it's already on the product in
+            # MongoDB - this keeps the field focused on what a "most recent N
+            # sessions for this user" query actually needs to show their journey.
+            page_sequence = [
+                {
+                    "page_type": pv["page_type"],
+                    "product_id": pv["product_id"],
+                    "view_duration": pv["view_duration"]
+                }
+                for pv in session["page_views"]
+            ]
+
             batch.put(row_key, {
                 b"page_info:start_time": session["start_time"].encode(),
                 b"page_info:end_time": session["end_time"].encode(),
                 b"page_info:duration_seconds": str(session["duration_seconds"]).encode(),
                 b"page_info:page_view_count": str(len(session["page_views"])).encode(),
+                b"page_info:page_sequence": json.dumps(page_sequence).encode(),
                 b"page_info:conversion_status": session["conversion_status"].encode(),
                 b"page_info:viewed_products": ",".join(session["viewed_products"]).encode(),
                 b"device_geo:city": session["geo_data"]["city"].encode(),

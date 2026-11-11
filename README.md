@@ -40,8 +40,10 @@ Row key: `{user_id}_{reversed_timestamp}`, where `reversed_timestamp` is
 `9999999999 - epoch_seconds`, zero-padded to 10 digits. This makes a simple row-prefix
 scan (`scan(row_prefix=f"{user_id}_")`) return a user's sessions in descending
 chronological order (most recent first) with no secondary index needed — see
-`query_hbase.py`. Each row is one **session** (not individual page-view events): the
-`page_info` column family holds session start/end time, duration, a page-view *count*,
+`query_hbase.py`. Each row is one **session** (not one row per individual page-view
+event): the `page_info` column family holds session start/end time, duration, a
+page-view count, the **actual page-by-page sequence** (page type, product viewed, and
+time spent per page, in order, as a compact JSON field — `page_info:page_sequence`),
 conversion status, and the list of viewed product IDs; `device_geo` holds device,
 browser, city/state/country.
 
