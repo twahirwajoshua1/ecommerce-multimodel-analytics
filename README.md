@@ -24,8 +24,8 @@ data" below) — `transactions.json` and the 20 `sessions_*.json` files alone to
 | System | Role | Why this system |
 |---|---|---|
 | **MongoDB** | User profiles (with embedded purchase summary + customer tier), products (with embedded category name), categories | Document model fits nested, per-entity data well; most queries are "get everything about this one user/product" rather than multi-table joins |
-| **HBase** | Clickstream sessions (2M+ rows) | Wide-column store suited to a single huge, write-once, scan-heavy table where the main access pattern is "most recent N sessions for this user" |
-| **Spark** | Full-dataset cleaning, analytics, and cross-datastore integration | The only tool here that can efficiently process all 2,000,000 session records and 500,000 transactions at once, and join data pulled from MongoDB with data pulled from HBase |
+| **HBase** | Clickstream sessions (199,738 rows loaded, for the 1,000 sampled users - out of 2,000,000 generated in total) | Wide-column store suited to a single huge, write-once, scan-heavy table where the main access pattern is "most recent N sessions for this user" |
+| **Spark** | Full-dataset cleaning, analytics, and cross-datastore integration | The only tool here that can efficiently clean the full 5,000-product/10,000-user catalogs and process all 2,000,000 session records at once (co-viewed-products analysis, Spark SQL), and join data pulled from MongoDB with data pulled from HBase. (Transactions are processed separately, outside Spark, by load_mongodb.py/fix_tiers_v2.py and MongoDB's own aggregation pipelines.) |
 
 Because per-user MongoDB processing (purchase summaries, tier assignment) does not
 scale the same way as Spark's distributed operations, a **stratified random sample of
