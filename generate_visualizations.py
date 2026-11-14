@@ -4,13 +4,13 @@ matplotlib.use("Agg")  # saves charts to files instead of trying to open a windo
 import matplotlib.pyplot as plt
 
 # Load all our results
-with open("mongo_aggregations_results.json") as f:
+with open("data/mongo_aggregations_results.json") as f:
     mongo_results = json.load(f)
 
-with open("integration_results.json") as f:
+with open("data/integration_results.json") as f:
     integration_results = json.load(f)
 
-with open("spark_results_summary.json") as f:
+with open("data/spark_results_summary.json") as f:
     spark_results = json.load(f)
 
 # ============================================
@@ -79,7 +79,7 @@ print("Saved chart3_conversion_by_tier.png")
 # CHART 4: Average Product Price by Category (top 10, from Spark SQL)
 # ============================================
 # Load categories.json so we can show real category names instead of cat_011 style IDs
-with open("categories.json") as f:
+with open("data/categories.json") as f:
     all_categories = json.load(f)
 
 # Build a simple id -> name lookup using a plain loop (no dict comprehension)

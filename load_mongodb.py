@@ -11,13 +11,13 @@ random.seed(42)  # makes our random sample repeatable every time we run this
 # STEP 1: Load the small files completely
 # ============================================
 try:
-    with open("categories.json", "r") as f:
+    with open("data/categories.json", "r") as f:
         categories = json.load(f)
 
-    with open("products.json", "r") as f:
+    with open("data/products.json", "r") as f:
         products = json.load(f)
 
-    with open("users.json", "r") as f:
+    with open("data/users.json", "r") as f:
         all_users = json.load(f)
 except FileNotFoundError as e:
     print("ERROR: Could not find a required data file:", e.filename)
@@ -48,7 +48,7 @@ for user in sampled_users:
 # STEP 3: Load transactions, keep only ones for our sampled users
 # ============================================
 try:
-    with open("transactions.json", "r") as f:
+    with open("data/transactions.json", "r") as f:
         all_transactions = json.load(f)
 except FileNotFoundError:
     print("ERROR: Could not find transactions.json")

@@ -22,7 +22,7 @@ spark.sparkContext.setLogLevel("WARN")  # hide noisy INFO logs, keep our prints 
 # ======================================================
 # STEP 1: BATCH PROCESSING - clean & normalize products and users
 # ======================================================
-for required_file in ["products.json", "users.json"]:
+for required_file in ["data/products.json", "data/users.json"]:
     if not os.path.exists(required_file):
         print("ERROR: Could not find", required_file)
         print("Make sure you've run real_generator.py first, and that you're")
@@ -31,8 +31,8 @@ for required_file in ["products.json", "users.json"]:
         sys.exit(1)
 
 print("Loading products.json and users.json...")
-products_df = spark.read.option("multiLine", True).json("products.json")
-users_df = spark.read.option("multiLine", True).json("users.json")
+products_df = spark.read.option("multiLine", True).json("data/products.json")
+users_df = spark.read.option("multiLine", True).json("data/users.json")
 
 # Clean: cast correct types, parse date strings into real timestamps, drop invalid rows
 products_clean = products_df \
@@ -61,7 +61,7 @@ print("Saved cleaned_products/ and cleaned_users/\n")
 # STEP 2: Load ALL 2,000,000 sessions - full scale, this is Spark's job to handle
 # ======================================================
 import glob
-session_files = glob.glob("sessions_*.json")
+session_files = glob.glob("data/sessions_*.json")
 if len(session_files) == 0:
     print("ERROR: No sessions_*.json files found.")
     print("Make sure you've run real_generator.py first to create them.")
@@ -127,7 +127,7 @@ users_by_state.show()
 # ======================================================
 # STEP 5: Save key results as plain JSON for later use (report + Part 4 charts)
 # ======================================================
-with open("spark_results_summary.json", "w") as f:
+with open("data/spark_results_summary.json", "w") as f:
     json.dump({
         "total_sessions_processed": total_sessions,
         "top_viewed_together_pairs": [

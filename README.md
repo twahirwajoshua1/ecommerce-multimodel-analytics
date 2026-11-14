@@ -12,12 +12,15 @@ to plain Python as `real_generator.py` via `extract_code.py`). Running it produc
 
 - 10,000 users, 5,000 products, 25 categories
 - 500,000 transactions
-- 2,000,000 clickstream sessions (`sessions_0.json` ... `sessions_19.json`)
+- 2,000,000 clickstream sessions (`data/sessions_0.json` ... `data/sessions_19.json`)
 
 The raw generated data files are **not** included in this repo (see "Reproducing the
-data" below) — `transactions.json` and the 20 `sessions_*.json` files alone total
-~3.8GB, well past GitHub's size limits. `users.json`, `products.json`, and
-`categories.json` are small enough to keep and are included directly.
+data" below) — `data/transactions.json` and the 20 `data/sessions_*.json` files
+alone total ~3.8GB, well past GitHub's size limits. `data/users.json`,
+`data/products.json`, and `data/categories.json` are small enough to keep and are
+included directly. All generated/derived JSON files (raw data, per-stage exports,
+and results) live in `data/`; every script still reads/writes them with a `data/`
+prefix, so run all scripts from this project's root folder.
 
 ## Architecture
 
@@ -115,49 +118,43 @@ dataset_generator.py        # Original lecturer-provided file (Colab notebook JS
 extract_code.py             # Extracts plain Python from the notebook JSON
 real_generator.py           # Extracted, runnable data generator
 
-inspect_data.py             # Safe inspection of generated files (handles huge files without loading fully)
-
 load_mongodb.py             # Loads categories/products/users into MongoDB, samples 1000 users,
                              #   computes purchase summaries
-check_users.py              # Diagnostic: tier distribution check
-check_distribution.py       # Diagnostic: recency vs frequency spread check
-fix_tiers.py                # First tier-segmentation attempt (sample-only tertiles; superseded)
 fix_tiers_v2.py             # Final tier segmentation: full-population 15th/85th-percentile boundaries
                              #   + correlation check
 aggregations.py             # Required MongoDB aggregation pipelines (revenue by category, tier
-                             #   segmentation); also saves mongo_aggregations_results.json for charting
-test_connection.py          # Quick MongoDB connection check
+                             #   segmentation); also saves data/mongo_aggregations_results.json for charting
 create_indexes.py           # Creates MongoDB indexes, verifies with .explain()
 
-setup_hbase.txt             # Docker command to start HBase
-test_hbase.py                # Quick HBase connection check
-load_hbase.py                 # Loads all 20 sessions_*.json files into HBase
+docs/setup_hbase.txt        # Docker command to start HBase
+load_hbase.py                 # Loads all 20 data/sessions_*.json files into HBase
 query_hbase.py                 # Demonstrates the reverse-timestamp row key design
 
 spark_part2.py                 # Part 2: cleaning + analytical task + Spark SQL (includes the
                                 #   geo_data.state nested-field fix inline)
-spark_users_by_state.py        # Superseded standalone fix for the users-by-state query - the fix is
-                                #   now inline in spark_part2.py; kept only for history, not needed
-                                #   to reproduce results
-spark_results_summary.json     # Spark Part 2 results
+data/spark_results_summary.json     # Spark Part 2 results
 
 build_funnel.py                 # Part 4: conversion funnel, computed directly from session files
-build_funnel_chart.py           # Builds chart5_conversion_funnel.png
-funnel_results.json             # Funnel stage counts
+build_funnel_chart.py           # Builds charts/chart5_conversion_funnel.png
+data/funnel_results.json             # Funnel stage counts
 
 export_for_integration.py    # Exports MongoDB users + HBase session aggregates for Part 3
 integration_analysis.py      # Spark join of the two exports, grouped by customer tier
-mongo_users_export.json      # Export: MongoDB side
-hbase_engagement_export.json # Export: HBase side
-integration_results.json     # Final integration results
+data/mongo_users_export.json      # Export: MongoDB side
+data/hbase_engagement_export.json # Export: HBase side
+data/integration_results.json     # Final integration results
 
 generate_visualizations.py       # Builds charts 1-4 (Part 4)
-chart1_revenue_by_category.png
-chart2_customer_segmentation.png
-chart3_conversion_by_tier.png
-chart4_avg_price_by_category.png
-chart5_conversion_funnel.png     # Built by build_funnel_chart.py, not generate_visualizations.py
+charts/chart1_revenue_by_category.png
+charts/chart2_customer_segmentation.png
+charts/chart3_conversion_by_tier.png
+charts/chart4_avg_price_by_category.png
+charts/chart5_conversion_funnel.png  # Built by build_funnel_chart.py, not generate_visualizations.py
 ```
+
+Note: `generate_visualizations.py` and `build_funnel_chart.py` still write their PNGs
+to the current working directory (unchanged, to avoid touching working code); after
+rerunning either one, move the fresh `chart*.png` files into `charts/` again.
 
 ## Reproducing the data and results
 
@@ -169,15 +166,15 @@ Python packages with `pip install -r requirements.txt`.
    docker run -d --name mongo_auca -p 27017:27017 mongo:latest
    docker run -d --name hbase_auca -p 2181:2181 -p 16010:16010 -p 9090:9090 harisekhon/hbase
    ```
-2. Generate the dataset: `python real_generator.py` (produces users.json, products.json,
-   categories.json, transactions.json, sessions_0.json ... sessions_19.json)
+2. Generate the dataset: `python real_generator.py` (produces data/users.json,
+   data/products.json, data/categories.json, data/transactions.json,
+   data/sessions_0.json ... data/sessions_19.json)
 3. Load MongoDB: `python load_mongodb.py`, then **immediately** `python fix_tiers_v2.py`.
    `load_mongodb.py` assigns each sampled user a provisional tier label of its own (based only on the 1,000-user sample); `fix_tiers_v2.py` overwrites every user's tier using the full 10,000-user population and is what produces the actual `inactive` / `active` / `high_value` labels used everywhere else in this project. Don't query MongoDB's `customer_tier` field between these two steps.
 4. Create indexes: `python create_indexes.py`
 5. Run MongoDB aggregations: `python aggregations.py`
 6. Load HBase: `python load_hbase.py`
-7. Run Spark Part 2: `python spark_part2.py` (this already includes the users-by-state
-   fix; `spark_users_by_state.py` does not need to be run separately)
+7. Run Spark Part 2: `python spark_part2.py` (this already includes the users-by-state fix)
 8. Run the integration step: `python export_for_integration.py`, then
    `python integration_analysis.py`
 9. Build the conversion funnel: `python build_funnel.py`, then
@@ -187,3 +184,7 @@ Python packages with `pip install -r requirements.txt`.
 ## Author
 
 Joshua Twahirwa — AUCA Master's, Big Data Analytics final exam.
+
+(The assignment brief and `setup_hbase.txt` are kept in `docs/`; this review's
+working file, `combined_for_review.py`, is also archived there and is not part of
+the pipeline.)

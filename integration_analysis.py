@@ -4,7 +4,7 @@ import json
 import sys
 import os
 
-for required_file in ["mongo_users_export.json", "hbase_engagement_export.json"]:
+for required_file in ["data/mongo_users_export.json", "data/hbase_engagement_export.json"]:
     if not os.path.exists(required_file):
         print("ERROR: Could not find", required_file)
         print("Run export_for_integration.py first to create both export files.")
@@ -25,8 +25,8 @@ spark.sparkContext.setLogLevel("WARN")
 # ============================================
 # STEP 1: Load both exported datasets
 # ============================================
-mongo_df = spark.read.json("mongo_users_export.json")   # customer_tier, total_spent, order_count
-hbase_df = spark.read.json("hbase_engagement_export.json")  # session_count, avg_duration, conversion_rate
+mongo_df = spark.read.json("data/mongo_users_export.json")   # customer_tier, total_spent, order_count
+hbase_df = spark.read.json("data/hbase_engagement_export.json")  # session_count, avg_duration, conversion_rate
 
 mongo_count = mongo_df.count()
 hbase_count = hbase_df.count()
@@ -71,7 +71,7 @@ result_df.show()
 
 # Save results for the report and Part 4 visualization
 rows = [row.asDict() for row in result_df.collect()]
-with open("integration_results.json", "w") as f:
+with open("data/integration_results.json", "w") as f:
     json.dump(rows, f, indent=2)
 
 print("Saved integration_results.json")

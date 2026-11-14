@@ -425,26 +425,26 @@ def json_serializer(obj):
 print("Saving datasets...")
 
 # Save users
-with open("users.json", "w") as f:
+with open("data/users.json", "w") as f:
     json.dump(users, f, default=json_serializer)
 
 # Save products with updated stock levels
-with open("products.json", "w") as f:
+with open("data/products.json", "w") as f:
     json.dump(list(inventory.products.values()), f, default=json_serializer)
 
 # Save categories
-with open("categories.json", "w") as f:
+with open("data/categories.json", "w") as f:
     json.dump(categories, f, default=json_serializer)
 
 # Save transactions
-with open("transactions.json", "w") as f:
+with open("data/transactions.json", "w") as f:
     json.dump(transactions, f, default=json_serializer)
 
 # Save sessions in chunks
 CHUNK_SIZE = 100000
 for i in range(0, len(sessions), CHUNK_SIZE):
     chunk = sessions[i:i+CHUNK_SIZE]
-    with open(f"sessions_{i//CHUNK_SIZE}.json", "w") as f:
+    with open(f"data/sessions_{i//CHUNK_SIZE}.json", "w") as f:
         json.dump(chunk, f, default=json_serializer)
 
 print(f"""

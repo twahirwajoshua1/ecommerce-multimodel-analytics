@@ -96,7 +96,7 @@ total_inserted = 0
 files_skipped = []
 
 for file_index in range(20):
-    filename = f"sessions_{file_index}.json"
+    filename = f"data/sessions_{file_index}.json"
     print("Processing", filename, "...")
 
     try:

@@ -17,7 +17,7 @@ for user in mongo_db.users.find({}):
         "order_count": user["purchase_summary"]["order_count"]
     })
 
-with open("mongo_users_export.json", "w") as f:
+with open("data/mongo_users_export.json", "w") as f:
     json.dump(mongo_export, f)
 
 print("Exported", len(mongo_export), "users from MongoDB")
@@ -55,7 +55,7 @@ for user_id, stats in stats_by_user.items():
         "conversion_rate": round(conversion_rate, 3)
     })
 
-with open("hbase_engagement_export.json", "w") as f:
+with open("data/hbase_engagement_export.json", "w") as f:
     json.dump(hbase_export, f)
 
 print("Exported engagement stats for", len(hbase_export), "users from HBase")

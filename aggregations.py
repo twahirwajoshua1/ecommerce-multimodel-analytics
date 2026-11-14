@@ -112,7 +112,7 @@ output = {
     ]
 }
 
-with open("mongo_aggregations_results.json", "w") as f:
+with open("data/mongo_aggregations_results.json", "w") as f:
     json.dump(output, f, indent=2)
 
 print("\nSaved mongo_aggregations_results.json")

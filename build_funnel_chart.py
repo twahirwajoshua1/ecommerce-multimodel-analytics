@@ -3,7 +3,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-with open("funnel_results.json") as f:
+with open("data/funnel_results.json") as f:
     funnel = json.load(f)
 
 total = funnel["total_sessions_checked"]

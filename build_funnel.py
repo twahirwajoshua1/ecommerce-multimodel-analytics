@@ -13,7 +13,7 @@ else:
     start_file = 0
     end_file = 19
 
-with open("mongo_users_export.json") as f:
+with open("data/mongo_users_export.json") as f:
     sampled_users = json.load(f)
 
 sampled_user_ids = set()
@@ -21,8 +21,8 @@ for user in sampled_users:
     sampled_user_ids.add(user["user_id"])
 
 # Load existing partial results if they exist, so repeated runs accumulate
-if os.path.exists("funnel_partial.json"):
-    with open("funnel_partial.json") as f:
+if os.path.exists("data/funnel_partial.json"):
+    with open("data/funnel_partial.json") as f:
         partial = json.load(f)
 else:
     partial = {
@@ -39,7 +39,7 @@ for file_number in range(start_file, end_file + 1):
         print("Already done:", file_number, "- skipping")
         continue
 
-    filename = "sessions_" + str(file_number) + ".json"
+    filename = "data/sessions_" + str(file_number) + ".json"
     print("Processing", filename, "...")
 
     with open(filename) as f:
@@ -68,7 +68,7 @@ for file_number in range(start_file, end_file + 1):
     partial["files_done"].append(file_number)
 
     # save progress after every file in case the run gets cut off
-    with open("funnel_partial.json", "w") as out:
+    with open("data/funnel_partial.json", "w") as out:
         json.dump(partial, out, indent=2)
 
     print("  done. running total sessions checked:", partial["total_sessions_checked"])
@@ -98,7 +98,7 @@ if len(partial["files_done"]) == 20:
         "stage_breakdown": stage_breakdown,
         "cumulative_funnel": cumulative_funnel
     }
-    with open("funnel_results.json", "w") as out:
+    with open("data/funnel_results.json", "w") as out:
         json.dump(results, out, indent=2)
     print("\nAll 20 files done - saved funnel_results.json")
 else:

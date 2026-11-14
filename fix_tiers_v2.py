@@ -4,10 +4,10 @@ from pymongo import MongoClient
 # ============================================
 # STEP 1: Load ALL users and ALL transactions (the full population, not just our sample)
 # ============================================
-with open("users.json", "r") as f:
+with open("data/users.json", "r") as f:
     all_users = json.load(f)
 
-with open("transactions.json", "r") as f:
+with open("data/transactions.json", "r") as f:
     all_transactions = json.load(f)
 
 print("Full population:", len(all_users), "users,", len(all_transactions), "transactions")
